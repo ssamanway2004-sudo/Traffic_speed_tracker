@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+
+{% block title %}About | Traffic Speed Tracker{% endblock %}
+
+{% block css %}
+<style>
+    body {
+        background-color: #f4fbff;
+    }
+
+    .container {
+        max-width: 1100px;
+        margin: 70px auto;
+        padding: 0 20px;
+    }
+
+    h1, h2 {
+        color: #0288d1;
+        text-align: center;
+    }
+
+    .intro {
+        text-align: center;
+        font-size: 18px;
+        margin-bottom: 60px;
+        color: #555;
+        line-height: 1.7;
+    }
+
+    .section {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        margin-bottom: 80px;
+        flex-wrap: wrap;
+    }
+
+    .section img {
+        width: 45%;
+        border-radius: 14px;
+        box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+    }
+
+    .section div {
+        flex: 1;
+    }
+
+    .section p {
+        font-size: 16px;
+        line-height: 1.7;
+        color: #555;
+    }
+
+    .vision {
+        background: #eaf6ff;
+        padding: 45px;
+        border-radius: 16px;
+        text-align: center;
+        margin-bottom: 80px;
+    }
+
+    .vision p {
+        font-size: 16px;
+        line-height: 1.7;
+        color: #555;
+    }
+
+    .card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+    }
+
+    .card {
+        background: #ffffff;
+        padding: 35px 25px;
+        text-align: center;
+        border-radius: 16px;
+        box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+        transition: transform 0.3s;
+    }
+
+    .card:hover {
+        transform: translateY(-8px);
+    }
+
+    .card i {
+        font-size: 40px;
+        color: #0288d1;
+        margin-bottom: 15px;
+    }
+
+    .card h3 {
+        margin-bottom: 10px;
+        color: #0288d1;
+    }
+
+    .card p {
+        font-size: 14.5px;
+        color: #555;
+        line-height: 1.6;
+    }
+
+    @media (max-width: 900px) {
+        .section img {
+            width: 100%;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <!-- INTRO -->
+    <h1>About Traffic Speed Tracker</h1>
+    <p class="intro">
+        Traffic Speed Tracker is a modern and efficient web application designed
+        to calculate and analyze vehicle speed using distance and time data.
+        The project focuses on accuracy, simplicity, and real-world traffic
+        monitoring concepts.
+    </p>
+
+    <!-- WHY IMPORTANT -->
+    <div class="section">
+        <img src="https://i.pinimg.com/1200x/fe/5a/f1/fe5af16ef34752b52ec59e66aa64d7f6.jpg" alt="Traffic Speed Monitoring">
+        <div>
+            <h2>Why Traffic Speed Monitoring Matters</h2>
+            <p>
+                Monitoring vehicle speed is essential for improving road safety
+                and reducing traffic-related accidents. Accurate speed tracking
+                supports safer driving habits and forms the backbone of modern
+                intelligent traffic management systems.
+            </p>
+        </div>
+    </div>
+
+    <!-- HOW IT WORKS -->
+    <div class="section">
+        <div>
+            <h2>How the System Works</h2>
+            <p>
+                The Traffic Speed Tracker computes vehicle speed by dividing
+                the distance covered by the time taken. The system can be
+                enhanced further using camera-based detection and computer
+                vision techniques for real-time traffic analysis.
+            </p>
+        </div>
+        <img src="https://i.pinimg.com/1200x/ea/48/34/ea483438f3cc53e5ebacfb0ce40f83f4.jpg" alt="Speed Calculation Process">
+    </div>
+
+    <!-- VISION -->
+    <div class="vision">
+        <h2>Our Vision</h2>
+        <p>
+            Our vision is to create intelligent, reliable, and easy-to-use
+            traffic monitoring solutions that demonstrate the practical
+            application of technology in smart transportation systems.
+        </p>
+    </div>
+
+    <!-- FEATURES -->
+    <h2>What Traffic Speed Tracker Offers</h2>
+
+    <div class="card-grid">
+
+        <div class="card">
+            <i class="fas fa-tachometer-alt"></i>
+            <h3>Accurate Speed Calculation</h3>
+            <p>Provides reliable speed values using proven mathematical models.</p>
+        </div>
+
+        <div class="card">
+            <i class="fas fa-car"></i>
+            <h3>Vehicle Movement Tracking</h3>
+            <p>Designed specifically for monitoring vehicle motion and speed.</p>
+        </div>
+
+        <div class="card">
+            <i class="fas fa-video"></i>
+            <h3>Computer Vision Ready</h3>
+            <p>Can be extended using OpenCV and camera-based systems.</p>
+        </div>
+
+        <div class="card">
+            <i class="fas fa-stopwatch"></i>
+            <h3>Real-Time Processing</h3>
+            <p>Instant speed calculation with precise time measurements.</p>
+        </div>
+
+        <div class="card">
+            <i class="fas fa-chart-line"></i>
+            <h3>Performance Analysis</h3>
+            <p>Helps analyze traffic patterns and vehicle performance.</p>
+        </div>
+
+        <div class="card">
+            <i class="fas fa-shield-alt"></i>
+            <h3>Safety Focused</h3>
+            <p>Encourages safe and responsible driving behavior.</p>
+        </div>
+
+        <div class="card">
+            <i class="fas fa-user-graduate"></i>
+            <h3>Academic Friendly</h3>
+            <p>Well-suited for student projects and demonstrations.</p>
+        </div>
+
+        <div class="card">
+            <i class="fas fa-code"></i>
+            <h3>Modern Tech Stack</h3>
+            <p>Built using Python, Flask, HTML, and CSS.</p>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

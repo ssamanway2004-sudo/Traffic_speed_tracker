@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Traffic Speed Tracker{% endblock %}</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root{
+            --blue:#2f80ed;
+            --light-blue:#eaf2ff;
+            --text:#1f2d3d;
+            --muted:#6b7c93;
+            --white:#ffffff;
+            --border:#dbe7ff;
+        }
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:"Poppins",sans-serif;
+        }
+
+        body{
+            background:#f7faff;
+            color:var(--text);
+            min-height:100vh;
+            display:flex;
+            flex-direction:column;
+        }
+
+        /* ================= NAVBAR ================= */
+        header{
+            background:var(--white);
+            padding:18px 7%;
+            position:fixed;
+            top:0;
+            width:100%;
+            z-index:1000;
+            box-shadow:0 6px 18px rgba(0,0,0,0.06);
+        }
+
+        .navbar{
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+        }
+
+        .logo{
+            font-size:22px;
+            font-weight:600;
+            color:var(--blue);
+        }
+
+        .nav-links a{
+            margin-left:28px;
+            text-decoration:none;
+            color:var(--text);
+            font-weight:500;
+            font-size:15px;
+        }
+
+        .nav-links a:hover{
+            color:var(--blue);
+        }
+
+        .nav-btn{
+            background:var(--blue);
+            color:var(--white);
+            padding:10px 22px;
+            border-radius:8px;
+            text-decoration:none;
+            font-size:14px;
+        }
+
+        /* ================= MAIN ================= */
+        main{
+            flex:1;
+            padding-top:90px;
+        }
+
+        /* ================= FOOTER ================= */
+        footer{
+            background:var(--white);
+            padding:60px 7% 30px;
+            border-top:1px solid var(--border);
+        }
+
+        .footer-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+            gap:40px;
+            margin-bottom:30px;
+        }
+
+        footer h4{
+            color:var(--blue);
+            margin-bottom:12px;
+            font-size:16px;
+        }
+
+        footer a{
+            display:block;
+            text-decoration:none;
+            color:var(--muted);
+            font-size:14px;
+            margin-bottom:8px;
+        }
+
+        footer a:hover{
+            color:var(--blue);
+        }
+
+        .social-icons a{
+            margin-right:14px;
+            font-size:18px;
+            color:var(--muted);
+            transition:0.3s;
+        }
+
+        .social-icons a:hover{
+            color:var(--blue);
+            transform:scale(1.2);
+        }
+
+        .footer-bottom{
+            text-align:center;
+            font-size:13px;
+            color:var(--muted);
+            margin-top:20px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+        @media(max-width:768px){
+            .nav-links a{
+                margin-left:16px;
+                font-size:14px;
+            }
+        }
+    </style>
+
+    {% block css %}{% endblock %}
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+    <div class="navbar">
+        <div class="logo">Traffic Speed Tracker</div>
+
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('tracker') }}">Speed Tracker</a>
+            <a href="{{ url_for('about') }}">About</a>
+            <a href="{{ url_for('contact') }}" class="nav-btn">Contact</a>
+        </div>
+    </div>
+</header>
+
+<!-- ================= MAIN CONTENT ================= -->
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+    <div class="footer-grid">
+        <div>
+            <h4>Traffic Speed Tracker</h4>
+            <p style="font-size:14px;color:var(--muted)">
+                An AI-powered academic project for monitoring and
+                analyzing vehicle speed using computer vision.
+            </p>
+        </div>
+
+        <div>
+            <h4>Quick Links</h4>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('tracker') }}">Speed Tracker</a>
+            <a href="{{ url_for('about') }}">About</a>
+            <a href="{{ url_for('contact') }}">Contact</a>
+        </div>
+
+        <div>
+            <h4>Connect</h4>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-x-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        © 2025 Traffic Speed Tracker | Student Project
+    </div>
+</footer>
+
+</body>
+</html>
